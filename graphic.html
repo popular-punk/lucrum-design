@@ -155,6 +155,7 @@
     show();
   }
   function close() {
+    swipeStart = null;
     overlay.style.display = 'none';
     box.style.display = 'none';
     btnClose.style.display = 'none';
@@ -171,6 +172,31 @@
       var idx = parseInt(a.getAttribute('data-lb-index'), 10);
       open(g, idx);
     });
+  });
+  var swipeStart = null;
+  function startSwipe(event) {
+    swipeStart = event.touches.length === 1 ? event.touches[0] : null;
+  }
+  function endSwipe(event) {
+    var start = swipeStart;
+    swipeStart = null;
+    if (!start || event.touches.length || overlay.style.display !== 'block') return;
+    var end = event.changedTouches[0];
+    if (end.identifier !== start.identifier) return;
+    var dx = end.clientX - start.clientX;
+    var dy = end.clientY - start.clientY;
+    if (Math.abs(dx) < 45 || Math.abs(dx) < 1.5 * Math.abs(dy)) return;
+    event.preventDefault();
+    var next = currentIndex + (dx < 0 ? 1 : -1);
+    if (next >= 0 && next < currentGroup.length) {
+      currentIndex = next;
+      show();
+    }
+  }
+  [box, overlay].forEach(function(target) {
+    target.addEventListener('touchstart', startSwipe, { passive: true });
+    target.addEventListener('touchcancel', function() { swipeStart = null; });
+    target.addEventListener('touchend', endSwipe, { passive: false });
   });
   overlay.addEventListener('click', close);
   btnClose.addEventListener('click', function(e) { e.stopPropagation(); close(); });
