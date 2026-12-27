@@ -203,13 +203,22 @@ body {
 }
 
 .workdisplay table {
-  width: 100% !important;
-  border-collapse: collapse;
+  width: 100%;
+  display: block;
+}
+
+.workdisplay tbody {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.workdisplay tr {
+  display: contents;
 }
 
 .workdisplay td {
   padding: 2px;
-  width: 20%;
+  min-width: 0;
 }
 
 .workdisplay img {
@@ -345,6 +354,10 @@ a:hover.th { background-color: transparent; }
 /* =====================
    MOBILE BREAKPOINTS
    ===================== */
+@media (min-width: 641px) and (max-width: 711px) {
+  .workdisplay tbody { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
 @media (max-width: 640px) {
   .siteheader {
     flex-direction: column;
@@ -389,10 +402,14 @@ a:hover.th { background-color: transparent; }
 
   .maincontent { max-width: 100%; font-size: 15px; }
 
-  .workdisplay td { width: 33.33%; }
+  .workdisplay tbody { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 
   .subleft, .subright { width: 100%; float: none; }
 
   div#footer ul li { width: 44px; margin-right: 2px; }
   div#footer { padding-left: 0; }
+}
+
+@media (max-width: 343px) {
+  .workdisplay tbody { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
